@@ -1,4 +1,3 @@
-import 'package:monex/features/expense/domain/entities/expense_category_entity.dart';
 
 class ExpenseEntity {
   final String id;

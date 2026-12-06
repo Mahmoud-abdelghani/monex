@@ -4,8 +4,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:monex/core/di/injection_container.dart';
 import 'package:monex/core/local/database/app_database.dart';
 import 'package:monex/core/local/database/dao/budget_dao.dart';
+import 'package:monex/core/local/database/dao/expenses_category_dao.dart';
 import 'package:monex/core/local/database/dao/expenses_dao.dart';
 import 'package:monex/core/local/database/dao/goals_dao.dart';
+import 'package:monex/core/local/database/dao/incomes_category_dao.dart';
 import 'package:monex/core/local/database/dao/incomes_dao.dart';
 import 'package:monex/core/local/database/dao/pending_operations_dao.dart';
 import 'package:monex/core/local/database/dao/reminders_dao.dart';
@@ -27,14 +29,22 @@ import 'package:monex/features/budget/data/source/remote/budget_remote_data_sour
 import 'package:monex/features/budget/data/source/remote/budget_remote_data_source_impl.dart';
 import 'package:monex/features/expense/data/source/local/expense_local_data_source.dart';
 import 'package:monex/features/expense/data/source/local/expense_local_data_source_impl.dart';
+import 'package:monex/features/expense/data/source/local/expenses_categories_local_data_source.dart';
+import 'package:monex/features/expense/data/source/local/expenses_categories_local_data_source_impl.dart';
 import 'package:monex/features/expense/data/source/remote/expense_remote_data_source.dart';
 import 'package:monex/features/expense/data/source/remote/expense_remote_data_source_impl.dart';
+import 'package:monex/features/expense/data/source/remote/expenses_categories_remote_data_source.dart';
+import 'package:monex/features/expense/data/source/remote/expenses_categories_remote_data_source_impl.dart';
 import 'package:monex/features/goals/data/source/local/goals_local_data_source.dart';
 import 'package:monex/features/goals/data/source/local/goals_local_data_source_impl.dart';
 import 'package:monex/features/goals/data/source/remote/goals_remote_data_source.dart';
 import 'package:monex/features/goals/data/source/remote/goals_remote_data_source_impl.dart';
+import 'package:monex/features/income/data/source/local/incomes_categories_local_data_source.dart';
+import 'package:monex/features/income/data/source/local/incomes_categories_local_data_source_impl.dart';
 import 'package:monex/features/income/data/source/local/incomes_local_data_source.dart';
 import 'package:monex/features/income/data/source/local/incomes_local_data_source_impl.dart';
+import 'package:monex/features/income/data/source/remote/incomes_categories_remote_data_source.dart';
+import 'package:monex/features/income/data/source/remote/incomes_categories_remote_data_source_impl.dart';
 import 'package:monex/features/income/data/source/remote/incomes_remote_data_source.dart';
 import 'package:monex/features/income/data/source/remote/incomes_remote_data_source_impl.dart';
 import 'package:monex/features/reminders/data/sources/local/reminders_local_data_source.dart';
@@ -149,6 +159,30 @@ void registerCoreDependencies() {
   getIt.registerLazySingleton<RemindersRemoteDataSource>(
     () => RemindersRemoteDataSourceImpl(getIt<SupabaseClient>()),
   );
+  getIt.registerLazySingleton<ExpensesCategoryDao>(
+    () => ExpensesCategoryDao(getIt<AppDatabase>()),
+  );
+  getIt.registerLazySingleton<IncomesCategoryDao>(
+    () => IncomesCategoryDao(getIt<AppDatabase>()),
+  );
+  getIt.registerLazySingleton<ExpensesCategoriesLocalDataSource>(
+    () => ExpensesCategoriesLocalDataSourceImpl(
+      expensesCategoryDao: getIt<ExpensesCategoryDao>(),
+      database: getIt<AppDatabase>(),
+    ),
+  );
+  getIt.registerLazySingleton<IncomesCategoriesLocalDataSource>(
+    () => IncomesCategoriesLocalDataSourceImpl(
+      incomesCategoryDao: getIt<IncomesCategoryDao>(),
+      database: getIt<AppDatabase>(),
+    ),
+  );
+  getIt.registerLazySingleton<IncomesCategoriesRemoteDataSource>(
+    () => IncomesCategoriesRemoteDataSourceImpl(getIt<SupabaseClient>()),
+  );
+  getIt.registerLazySingleton<ExpensesCategoriesRemoteDataSource>(
+    () => ExpensesCategoriesRemoteDataSourceImpl(getIt<SupabaseClient>()),
+  );
   getIt.registerLazySingleton<SyncEngine>(
     () => SyncEngineImpl(
       pendingOperationsLocalDataSource:
@@ -165,6 +199,14 @@ void registerCoreDependencies() {
       budgetRemoteDataSource: getIt<BudgetRemoteDataSource>(),
       remindersRemoteDataSource: getIt<RemindersRemoteDataSource>(),
       remindersLocalDataSource: getIt<RemindersLocalDataSource>(),
+      expensesCategoriesLocalDataSource:
+          getIt<ExpensesCategoriesLocalDataSource>(),
+      incomesCategoriesLocalDataSource:
+          getIt<IncomesCategoriesLocalDataSource>(),
+      incomesCategoriesRemoteDataSource:
+          getIt<IncomesCategoriesRemoteDataSource>(),
+      expensesCategoriesRemoteDataSource:
+          getIt<ExpensesCategoriesRemoteDataSource>(),
     ),
   );
   getIt.registerLazySingleton<SyncUsecase>(

@@ -26,22 +26,30 @@ import 'package:monex/features/budget/presentation/cubit/get_current_budget_cubi
 import 'package:monex/features/budget/presentation/cubit/update_budget_cubit.dart';
 import 'package:monex/features/budget/presentation/cubit/watch_budget_cubit.dart';
 import 'package:monex/features/expense/di/expense_dependency_injection.dart';
+import 'package:monex/features/expense/presentation/cubit/add_expense_cubit.dart';
 import 'package:monex/features/expense/presentation/cubit/delete_expense_cubit.dart';
 import 'package:monex/features/expense/presentation/cubit/update_expense_cubit.dart';
+import 'package:monex/features/expense/presentation/cubit/watch_expenses_categories_cubit.dart';
 import 'package:monex/features/expense/presentation/cubit/watch_expenses_cubit.dart';
+import 'package:monex/features/expense/presentation/screens/add_expense_screen.dart';
 import 'package:monex/features/goals/di/goals_dependency_injection.dart';
 import 'package:monex/features/goals/presentation/cubit/add_goal_cubit.dart';
 import 'package:monex/features/goals/presentation/cubit/complete_goal_cubit.dart';
 import 'package:monex/features/goals/presentation/cubit/delete_goal_cubit.dart';
 import 'package:monex/features/goals/presentation/cubit/update_goal_cubit.dart';
 import 'package:monex/features/goals/presentation/cubit/watch_goal_cubit.dart';
+import 'package:monex/features/goals/presentation/screens/add_goal_screen.dart';
+import 'package:monex/features/goals/presentation/screens/goal_details_screen.dart';
 import 'package:monex/features/home/presentation/screens/create_budget_screen.dart';
 import 'package:monex/features/home/presentation/screens/home_screen.dart';
+import 'package:monex/features/home/presentation/screens/main_screen.dart';
 import 'package:monex/features/income/di/incomes_dependency_injection.dart';
 import 'package:monex/features/income/presentation/cubit/add_income_cubit.dart';
 import 'package:monex/features/income/presentation/cubit/delete_income_cubit.dart';
 import 'package:monex/features/income/presentation/cubit/update_income_cubit.dart';
+import 'package:monex/features/income/presentation/cubit/watch_incomes_categories_cubit.dart';
 import 'package:monex/features/income/presentation/cubit/watch_incomes_cubit.dart';
+import 'package:monex/features/income/presentation/screens/add_income_screen.dart';
 import 'package:monex/features/reminders/di/reminders_dependency_injection.dart';
 import 'package:monex/features/reminders/presentation/cubit/add_reminder_cubit.dart';
 import 'package:monex/features/reminders/presentation/cubit/delete_reminder_cubit.dart';
@@ -57,6 +65,8 @@ import 'package:monex/features/savings/presentation/cubit/delete_saving_cubit.da
 import 'package:monex/features/savings/presentation/cubit/get_savings_by_goal_id_cubit.dart';
 import 'package:monex/features/savings/presentation/cubit/update_saving_cubit.dart';
 import 'package:monex/features/savings/presentation/cubit/watch_savings_cubit.dart';
+import 'package:monex/features/transactions/presentation/screens/expenses_management_screen.dart';
+import 'package:monex/features/transactions/presentation/screens/incomes_management_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -153,6 +163,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) => getIt<WatchExpensesCubit>()..watchExpenses(),
         ),
+        BlocProvider(create: (context) => getIt<AddExpenseCubit>()),
         BlocProvider(create: (context) => getIt<UpdateExpenseCubit>()),
         BlocProvider(create: (context) => getIt<DeleteExpenseCubit>()),
         BlocProvider(
@@ -191,6 +202,14 @@ class MyApp extends StatelessWidget {
           create: (context) => getIt<WatchReminderCubit>()..watchReminders(),
         ),
         BlocProvider(create: (context) => getIt<RescheduleReminderCubit>()),
+        BlocProvider(
+          create: (context) =>
+              getIt<WatchIncomesCategoriesCubit>()..watchCategories(),
+        ),
+        BlocProvider(
+          create: (context) =>
+              getIt<WatchExpensesCategoriesCubit>()..watchCategories(),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -236,11 +255,32 @@ class MyApp extends StatelessWidget {
               return _fadeRoute(const CreateBudgetScreen());
 
             case RemindersListScreen.routeName:
-              return _fadeRoute(const RemindersListScreen());
+              return _fadeRoute(
+                const RemindersListScreen(showBackButton: false),
+              );
 
             case AddReminderScreen.routeName:
               return _fadeRoute(const AddReminderScreen());
 
+            case MainScreen.routeName:
+              return _fadeRoute(const MainScreen());
+
+            case AddIncomeScreen.routeName:
+              return _fadeRoute(const AddIncomeScreen());
+
+            case AddExpenseScreen.routeName:
+              return _fadeRoute(const AddExpenseScreen());
+
+            case ExpensesManagementScreen.routeName:
+              return _fadeRoute(const ExpensesManagementScreen());
+
+            case IncomesManagementScreen.routeName:
+              return _fadeRoute(const IncomesManagementScreen());
+
+            case AddGoalScreen.routeName:
+              return _fadeRoute(const AddGoalScreen());
+            case GoalDetailsScreen.routeName:
+              return _fadeRoute(const GoalDetailsScreen());
             default:
               return null;
           }
@@ -270,11 +310,11 @@ class MyApp extends StatelessWidget {
           return const CreateBudgetScreen();
         } else {
           getIt<WatchBudgetCubit>().watchBudget();
-          return const HomeScreen();
+          return const MainScreen();
         }
       } else {
         getIt<WatchBudgetCubit>().watchBudget();
-        return const HomeScreen();
+        return const MainScreen();
       }
     } else {
       return const LoginScreen();

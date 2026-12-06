@@ -8,5 +8,5 @@ abstract class GoalsRepository {
   Future<Either<Failure, void>> deleteGoal(String goalId);
   Future<Either<Failure, GoalEntity?>> getGoalById(String goalId);
   Stream<Either<Failure, List<GoalEntity>>> watchGoals();
-  Future<Either<Failure, void>> completeGoal(String goalId);
+  Future<Either<Failure, void>> completeGoal(String goalId,double savedAmount);
 }

@@ -3515,7 +3515,18 @@ class $$CategoriesTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$CategoriesTableTable, CategoriesTableData>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CategoriesTableTable,
+                    CategoriesTableData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -3696,7 +3707,19 @@ class $$IncomesCategoriesTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    $IncomesCategoriesTableTable,
+                    IncomesCategoriesTableData
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $IncomesCategoriesTableTable,
+                    IncomesCategoriesTableData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -3944,7 +3967,16 @@ class $$ExpensesTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ExpensesTableTable, ExpensesTableData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ExpensesTableTable,
+                    ExpensesTableData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4231,7 +4263,19 @@ class $$PendingOperationsTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    $PendingOperationsTableTable,
+                    PendingOperationsTableData
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PendingOperationsTableTable,
+                    PendingOperationsTableData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4475,7 +4519,16 @@ class $$IncomesTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$IncomesTableTable, IncomesTableData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $IncomesTableTable,
+                    IncomesTableData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4702,7 +4755,16 @@ class $$GoalsTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$GoalsTableTable, GoalsTableData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $GoalsTableTable,
+                    GoalsTableData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -4883,7 +4945,16 @@ class $$SavingsTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$SavingsTableTable, SavingsTableData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SavingsTableTable,
+                    SavingsTableData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -5022,7 +5093,16 @@ class $$BudgetTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$BudgetTableTable, BudgetTableData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $BudgetTableTable,
+                    BudgetTableData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -5250,7 +5330,16 @@ class $$RemindersTableTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$RemindersTableTable, RemindersTableData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $RemindersTableTable,
+                    RemindersTableData
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

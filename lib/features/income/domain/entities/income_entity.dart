@@ -1,4 +1,4 @@
-import 'package:monex/features/income/domain/entities/income_category_entity.dart';
+import 'package:monex/features/income/domain/entities/incomes_categories_entity.dart';
 
 class IncomeEntity {
   final String id;

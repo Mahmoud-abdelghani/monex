@@ -26,6 +26,7 @@ class IncomeExpenseBar extends StatelessWidget {
         height: height,
         color: HomePalette.track,
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (incomeShare > 0)
               Expanded(

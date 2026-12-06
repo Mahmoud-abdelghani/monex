@@ -9,10 +9,14 @@ import 'package:monex/core/sync/sync_engine.dart';
 import 'package:monex/features/budget/data/source/local/budget_local_data_source.dart';
 import 'package:monex/features/budget/data/source/remote/budget_remote_data_source.dart';
 import 'package:monex/features/expense/data/source/local/expense_local_data_source.dart';
+import 'package:monex/features/expense/data/source/local/expenses_categories_local_data_source.dart';
 import 'package:monex/features/expense/data/source/remote/expense_remote_data_source.dart';
+import 'package:monex/features/expense/data/source/remote/expenses_categories_remote_data_source.dart';
 import 'package:monex/features/goals/data/source/local/goals_local_data_source.dart';
 import 'package:monex/features/goals/data/source/remote/goals_remote_data_source.dart';
+import 'package:monex/features/income/data/source/local/incomes_categories_local_data_source.dart';
 import 'package:monex/features/income/data/source/local/incomes_local_data_source.dart';
+import 'package:monex/features/income/data/source/remote/incomes_categories_remote_data_source.dart';
 import 'package:monex/features/income/data/source/remote/incomes_remote_data_source.dart';
 import 'package:monex/features/reminders/data/sources/local/reminders_local_data_source.dart';
 import 'package:monex/features/reminders/data/sources/remote/reminders_remote_data_source.dart';
@@ -34,6 +38,10 @@ class SyncEngineImpl implements SyncEngine {
   final BudgetRemoteDataSource budgetRemoteDataSource;
   final RemindersRemoteDataSource remindersRemoteDataSource;
   final RemindersLocalDataSource remindersLocalDataSource;
+  final ExpensesCategoriesLocalDataSource expensesCategoriesLocalDataSource;
+  final IncomesCategoriesLocalDataSource incomesCategoriesLocalDataSource;
+  final IncomesCategoriesRemoteDataSource incomesCategoriesRemoteDataSource;
+  final ExpensesCategoriesRemoteDataSource expensesCategoriesRemoteDataSource;
 
   SyncEngineImpl({
     required this.expenseLocalDataSource,
@@ -49,6 +57,10 @@ class SyncEngineImpl implements SyncEngine {
     required this.budgetRemoteDataSource,
     required this.remindersRemoteDataSource,
     required this.remindersLocalDataSource,
+    required this.expensesCategoriesLocalDataSource,
+    required this.incomesCategoriesLocalDataSource,
+    required this.incomesCategoriesRemoteDataSource,
+    required this.expensesCategoriesRemoteDataSource,
   });
   bool isSyncing = false;
   @override
@@ -61,9 +73,9 @@ class SyncEngineImpl implements SyncEngine {
           .getPendingOperations();
       log('${operations.length} pending operations found');
       for (final operation in operations) {
-        // if (!_canRetry(operation)) {
-        //   continue;
-        // }
+        if (!_canRetry(operation)) {
+          continue;
+        }
 
         log('Syncing...1');
         switch (operation.entityType) {
@@ -135,6 +147,7 @@ class SyncEngineImpl implements SyncEngine {
       await _syncRemoteSavings();
       await _syncRemoteBudget();
       await _syncRemoteReminders();
+      await _syncCategories();
     } finally {
       isSyncing = false;
     }
@@ -532,6 +545,40 @@ class SyncEngineImpl implements SyncEngine {
     } on Exception catch (e) {
       log(e.toString());
       await pendingOperationsLocalDataSource.recordRetry(operation.operationId);
+    }
+  }
+
+  Future<void> _syncCategories() async {
+    try {
+      final onlineIncomesCategories = await incomesCategoriesRemoteDataSource
+          .getCategories();
+      final onlineExpensesCategories = await expensesCategoriesRemoteDataSource
+          .getCategories();
+      final exstingIncomesCategories = await incomesCategoriesLocalDataSource
+          .getAllCategories();
+      final exstingExpensesCategories = await expensesCategoriesLocalDataSource
+          .getAllCategories();
+      for (var category in exstingExpensesCategories) {
+        if (!onlineExpensesCategories.contains(category)) {
+          // logic of delete
+          await expensesCategoriesLocalDataSource.deleteCategory(category.id);
+        }
+      }
+      for (var category in exstingIncomesCategories) {
+        if (!onlineIncomesCategories.contains(category)) {
+          // logic of delete
+          await incomesCategoriesLocalDataSource.deleteCategory(category.id);
+        }
+      }
+      await incomesCategoriesLocalDataSource.insertCategories(
+        onlineIncomesCategories,
+      );
+
+      await expensesCategoriesLocalDataSource.insertCategories(
+        onlineExpensesCategories,
+      );
+    } on Exception catch (e) {
+      log('Error syncing categories: $e');
     }
   }
 

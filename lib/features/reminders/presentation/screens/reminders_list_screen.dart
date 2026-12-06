@@ -13,9 +13,10 @@ import 'package:monex/features/reminders/presentation/widgets/reminder_card.dart
 import 'package:monex/features/reminders/presentation/widgets/reschedule_reminder_dialog.dart';
 
 class RemindersListScreen extends StatefulWidget {
-  const RemindersListScreen({super.key});
+  const RemindersListScreen({super.key, required this.showBackButton});
 
   static const String routeName = '/reminders';
+  final bool showBackButton;
 
   @override
   State<RemindersListScreen> createState() => _RemindersListScreenState();
@@ -117,23 +118,9 @@ class _RemindersListScreenState extends State<RemindersListScreen> {
   AppBar _buildAppBar(BuildContext context) {
     return AppBar(
       backgroundColor: Colors.white,
+      automaticallyImplyLeading: false,
       elevation: 0,
-      centerTitle: true,
-      leading: GestureDetector(
-        onTap: () => Navigator.of(context).pop(),
-        child: Container(
-          margin: EdgeInsets.all(ScreenSize.height * 0.01),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: Colors.grey.shade300),
-          ),
-          child: Icon(
-            Icons.chevron_left,
-            size: ScreenSize.height * 0.03,
-            color: const Color(0xFF1A1A2E),
-          ),
-        ),
-      ),
+
       title: Text(
         'Reminders',
         style: TextStyle(

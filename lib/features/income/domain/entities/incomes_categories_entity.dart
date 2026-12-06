@@ -1,8 +1,8 @@
-class IncomeCategoryEntity {
-  final String  id;
+class IncomesCategoriesEntity {
+  final String id;
   final String name;
   final String icon;
-  IncomeCategoryEntity({
+  IncomesCategoriesEntity({
     required this.id,
     required this.name,
     required this.icon,

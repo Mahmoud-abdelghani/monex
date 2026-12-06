@@ -8,9 +8,9 @@ class CompleteGoalCubit extends Cubit<CompleteGoalState> {
   CompleteGoalCubit(this.completeGoalUsecase) : super(CompleteGoalInitial());
   final CompleteGoalUsecase completeGoalUsecase;
 
-  Future<void> completeGoal(String goalId) async {
+  Future<void> completeGoal(String goalId,double savedAmount) async {
     emit(CompleteGoalLoading());
-    final result = await completeGoalUsecase(goalId);
+    final result = await completeGoalUsecase(goalId,savedAmount);
     result.fold(
       (l) => emit(CompleteGoalFailure(l.message)),
       (r) => emit(CompleteGoalSuccess()),

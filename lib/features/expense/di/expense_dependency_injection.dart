@@ -1,23 +1,23 @@
 import 'package:monex/core/di/injection_container.dart';
-import 'package:monex/core/local/database/app_database.dart';
-import 'package:monex/core/local/database/dao/expenses_dao.dart';
-import 'package:monex/core/local/database/dao/pending_operations_dao.dart';
 import 'package:monex/features/expense/data/repository/expense_repository_impl.dart';
+import 'package:monex/features/expense/data/repository/expenses_categories_repository_impl.dart';
 import 'package:monex/features/expense/data/source/local/expense_local_data_source.dart';
-import 'package:monex/features/expense/data/source/local/expense_local_data_source_impl.dart';
+import 'package:monex/features/expense/data/source/local/expenses_categories_local_data_source.dart';
 import 'package:monex/features/expense/data/source/remote/expense_remote_data_source.dart';
-import 'package:monex/features/expense/data/source/remote/expense_remote_data_source_impl.dart';
 import 'package:monex/features/expense/domain/repository/expense_repository.dart';
+import 'package:monex/features/expense/domain/repository/expenses_categories_repository.dart';
+import 'package:monex/features/expense/domain/usecase/add_expense_use_case.dart';
 import 'package:monex/features/expense/domain/usecase/delete_expense_use_case.dart';
 import 'package:monex/features/expense/domain/usecase/update_expense_use_case.dart';
+import 'package:monex/features/expense/domain/usecase/watch_expenses_categories_use_case.dart';
 import 'package:monex/features/expense/domain/usecase/watch_expenses_use_case.dart';
+import 'package:monex/features/expense/presentation/cubit/add_expense_cubit.dart';
 import 'package:monex/features/expense/presentation/cubit/delete_expense_cubit.dart';
 import 'package:monex/features/expense/presentation/cubit/update_expense_cubit.dart';
+import 'package:monex/features/expense/presentation/cubit/watch_expenses_categories_cubit.dart';
 import 'package:monex/features/expense/presentation/cubit/watch_expenses_cubit.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 void registerExpenseDependencies() {
- 
   getIt.registerLazySingleton<ExpenseRepository>(
     () => ExpenseRepositoryImpl(
       getIt<ExpenseLocalDataSource>(),
@@ -33,6 +33,9 @@ void registerExpenseDependencies() {
   getIt.registerLazySingleton<DeleteExpenseUseCase>(
     () => DeleteExpenseUseCase(getIt<ExpenseRepository>()),
   );
+  getIt.registerLazySingleton<AddExpenseUseCase>(
+    () => AddExpenseUseCase(getIt<ExpenseRepository>()),
+  );
   getIt.registerFactory<WatchExpensesCubit>(
     () => WatchExpensesCubit(getIt<WatchExpensesUseCase>()),
   );
@@ -41,5 +44,20 @@ void registerExpenseDependencies() {
   );
   getIt.registerFactory<DeleteExpenseCubit>(
     () => DeleteExpenseCubit(getIt<DeleteExpenseUseCase>()),
+  );
+
+  getIt.registerLazySingleton<ExpensesCategoriesRepository>(
+    () => ExpensesCategoriesRepositoryImpl(
+      localDataSource: getIt<ExpensesCategoriesLocalDataSource>(),
+    ),
+  );
+  getIt.registerLazySingleton<WatchExpensesCategoriesUseCase>(
+    () => WatchExpensesCategoriesUseCase(getIt<ExpensesCategoriesRepository>()),
+  );
+  getIt.registerFactory<WatchExpensesCategoriesCubit>(
+    () => WatchExpensesCategoriesCubit(getIt<WatchExpensesCategoriesUseCase>()),
+  );
+  getIt.registerFactory<AddExpenseCubit>(
+    () => AddExpenseCubit(getIt<AddExpenseUseCase>()),
   );
 }

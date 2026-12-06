@@ -7,6 +7,9 @@ class CompleteGoalUsecase {
 
   CompleteGoalUsecase(this.repository);
 
-  Future<Either<Failure, void>> call(String goalId) =>
-      repository.completeGoal(goalId);
+  Future<Either<Failure, void>> call(String goalId,double savedAmount)async {
+
+   return repository.completeGoal(goalId,savedAmount);
+  }
+      
 }

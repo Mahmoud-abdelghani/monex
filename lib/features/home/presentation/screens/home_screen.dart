@@ -3,7 +3,6 @@ import 'package:monex/core/screen_size.dart';
 import 'package:monex/features/home/presentation/utils/home_palette.dart';
 import 'package:monex/features/home/presentation/widgets/budget_card.dart';
 import 'package:monex/features/home/presentation/widgets/goals_overview_section.dart';
-import 'package:monex/features/home/presentation/widgets/home_bottom_nav_bar.dart';
 import 'package:monex/features/home/presentation/widgets/home_header.dart';
 import 'package:monex/features/home/presentation/widgets/monthly_overview_section.dart';
 
@@ -19,13 +18,14 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: HomePalette.background,
       body: SafeArea(
+        bottom: false,
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
           padding: EdgeInsets.fromLTRB(
             ScreenSize.width * 0.05,
             ScreenSize.height * 0.02,
             ScreenSize.width * 0.05,
-            ScreenSize.height * 0.03,
+            ScreenSize.height * 0.03 + MediaQuery.paddingOf(context).bottom,
           ),
           child: Column(
             children: [
@@ -39,12 +39,6 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
         ),
-      ),
-      bottomNavigationBar: HomeBottomNavBar(
-        currentIndex: 0,
-        onTap: (index) {
-          // Navigation will be connected later.
-        },
       ),
     );
   }

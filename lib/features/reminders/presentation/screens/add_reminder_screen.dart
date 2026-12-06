@@ -92,11 +92,7 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
       listener: (context, state) {
         if (state is AddReminderSuccess) {
           // الـ stream في WatchReminderCubit هيلاحق الـ reminder الجديد تلقائياً
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            RemindersListScreen.routeName,
-            (route) => false,
-          );
+          Navigator.of(context).pop();
         } else if (state is AddReminderFailure) {
           _showErrorSnackbar(state.message);
         }

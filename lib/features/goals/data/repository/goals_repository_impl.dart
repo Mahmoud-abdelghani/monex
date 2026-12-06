@@ -39,8 +39,22 @@ class GoalsRepositoryImpl implements GoalsRepository {
   }
 
   @override
-  Future<Either<Failure, void>> completeGoal(String goalId) async {
+  Future<Either<Failure, void>> completeGoal(
+    String goalId,
+    double savedAmount,
+  ) async {
     try {
+      final result = await goalsLocalDataSource.getGoalById(goalId);
+      if (result == null) {
+        return Left(LocalStorageFailure('Goal not found'));
+      }
+      if (savedAmount < result.targetAmount) {
+        return Left(
+          LocalStorageFailure(
+            'Cannot complete goal. Saved amount is less than target amount.',
+          ),
+        );
+      }
       return Right(
         await goalsLocalDataSource.completeGoal(
           goalId,

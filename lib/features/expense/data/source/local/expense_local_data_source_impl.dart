@@ -138,7 +138,7 @@ class ExpenseLocalDataSourceImpl implements ExpenseLocalDataSource {
           ).toCompanion(),
         );
       }
-      log(pendingOperationsDao.getPendingOperations().toString());
+
       return true;
     });
   }
